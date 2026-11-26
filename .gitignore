@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Datasets
+data/
+
+# Trained model weights
+models/*.pth
+models/*.pt
+
+# Environment variables
+.env
+
+# Editor settings
+.vscode/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
