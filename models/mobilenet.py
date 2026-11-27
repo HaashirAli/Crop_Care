@@ -1,21 +1,24 @@
 import torch.nn as nn
-from torchvision.models import mobilenet_v2, MobileNet_V2_Weights
+
+from torchvision.models import (
+    mobilenet_v2,
+    MobileNet_V2_Weights
+)
 
 
-def build_model(num_classes=6):
+def build_model(num_classes=6, pretrained=True):
 
-    # Load pretrained MobileNetV2
-    weights = MobileNet_V2_Weights.DEFAULT
+    weights = MobileNet_V2_Weights.DEFAULT if pretrained else None
+
     model = mobilenet_v2(weights=weights)
 
-    # Freeze pretrained parameters
+    # Freeze feature extractor parameters
     for param in model.parameters():
         param.requires_grad = False
 
-    # Get input size of the original classifier
+    # Replace classification layer
     in_features = model.classifier[1].in_features
 
-    # Replace the final classification layer
     model.classifier[1] = nn.Linear(
         in_features,
         num_classes
