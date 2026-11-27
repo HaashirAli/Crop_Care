@@ -1,6 +1,7 @@
 
 import streamlit as st
 import torch
+from utils.disease_info import get_disease_info
 
 from PIL import Image, ImageOps, UnidentifiedImageError
 
@@ -40,6 +41,91 @@ st.write(
 
 st.divider()
 
+def display_disease_information(class_name):
+
+    try:
+
+        disease = get_disease_info(class_name)
+
+    except (OSError, ValueError):
+
+        st.warning("Disease information is currently unavailable.")
+
+        return
+
+    if disease is None:
+
+        st.warning("No information available for this class.")
+
+        return
+
+    st.divider()
+
+    st.header("Disease Information and Guidance")
+
+    st.subheader(disease["name"])
+
+    st.write(disease["description"])
+
+    type_col, pathogen_col = st.columns(2)
+
+    with type_col:
+
+        st.markdown("**Disease Type**")
+
+        st.write(disease["type"])
+
+    with pathogen_col:
+
+        st.markdown("**Causative Pathogen**")
+
+        st.write(disease["pathogen"])
+
+    st.divider()
+
+    symptoms_tab, causes_tab, prevention_tab, management_tab = st.tabs([
+        "Symptoms",
+        "Causes",
+        "Prevention",
+        "Management"
+    ])
+
+    with symptoms_tab:
+
+        for symptom in disease["symptoms"]:
+
+            st.markdown(f"- {symptom}")
+
+    with causes_tab:
+
+        for cause in disease["causes"]:
+
+            st.markdown(f"- {cause}")
+
+    with prevention_tab:
+
+        for measure in disease["prevention"]:
+
+            st.markdown(f"- {measure}")
+
+    with management_tab:
+
+        for recommendation in disease["management"]:
+
+            st.markdown(f"- {recommendation}")
+
+    if class_name == "Tomato___Late_blight":
+
+        st.warning(
+            "Suspected late blight requires prompt expert "
+            "assessment because it can spread rapidly."
+        )
+
+    st.info(
+        "This guidance is based on the predicted class, "
+        "not a confirmed diagnosis. Consult a qualified "
+        "agricultural expert before applying chemical treatments."
+    )
 
 # Load model
 try:
@@ -207,6 +293,10 @@ if uploaded_file is not None:
         with value_column:
 
             st.write(f"{probability * 100:.2f}%")
+
+    display_disease_information(
+        result["predicted_class"]
+    )
 
 else:
 

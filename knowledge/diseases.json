@@ -1,0 +1,170 @@
+
+{
+    "Tomato___Bacterial_spot": {
+        "name": "Bacterial Spot",
+        "type": "Bacterial Disease",
+        "pathogen": "Xanthomonas species",
+        "description": "A bacterial disease that affects tomato leaves, stems and fruits, potentially reducing crop quality and yield.",
+        "symptoms": [
+            "Small dark brown or black leaf spots.",
+            "Yellow halos surrounding affected areas.",
+            "Small holes where damaged leaf tissue falls out."
+        ],
+        "causes": [
+            "Infected seeds or seedlings.",
+            "Warm and humid weather.",
+            "Contaminated tools and splashing water."
+        ],
+        "prevention": [
+            "Use disease-free seeds and seedlings.",
+            "Avoid overhead watering.",
+            "Clean and disinfect gardening tools.",
+            "Rotate crops and maintain adequate plant spacing."
+        ],
+        "management": [
+            "Carefully remove affected leaves where appropriate.",
+            "Avoid handling plants while foliage is wet.",
+            "Monitor nearby plants for symptoms.",
+            "Consult an agricultural expert about suitable control options."
+        ]
+    },
+    "Tomato___Early_blight": {
+        "name": "Early Blight",
+        "type": "Fungal Disease",
+        "pathogen": "Alternaria species",
+        "description": "A common fungal disease that primarily affects older tomato leaves and can cause premature leaf loss.",
+        "symptoms": [
+            "Brown spots with concentric rings.",
+            "Yellowing around infected areas.",
+            "Symptoms often appear on lower leaves first."
+        ],
+        "causes": [
+            "Infected plant debris.",
+            "Warm and moist environmental conditions.",
+            "Spores spreading through wind and splashing water."
+        ],
+        "prevention": [
+            "Practice crop rotation.",
+            "Apply mulch to reduce soil splash.",
+            "Maintain good airflow between plants.",
+            "Water near the base of plants."
+        ],
+        "management": [
+            "Remove severely affected leaves without excessive pruning.",
+            "Dispose of infected plant debris appropriately.",
+            "Reduce prolonged leaf wetness.",
+            "Seek expert advice if the infection continues spreading."
+        ]
+    },
+    "Tomato___Late_blight": {
+        "name": "Late Blight",
+        "type": "Oomycete Disease",
+        "pathogen": "Phytophthora infestans",
+        "description": "A potentially destructive disease that can spread rapidly through tomato plants under favorable environmental conditions.",
+        "symptoms": [
+            "Irregular water-soaked leaf lesions.",
+            "Brown or dark areas on leaves and stems.",
+            "White growth on affected tissue during humid conditions.",
+            "Rapid wilting and deterioration."
+        ],
+        "causes": [
+            "Cool and damp weather.",
+            "Infected planting material.",
+            "Airborne spores and prolonged leaf moisture."
+        ],
+        "prevention": [
+            "Use healthy planting material.",
+            "Grow resistant varieties where available.",
+            "Inspect plants regularly.",
+            "Avoid unnecessary leaf wetness."
+        ],
+        "management": [
+            "Seek prompt confirmation from an agricultural expert.",
+            "Avoid moving potentially infected plant material.",
+            "Inspect surrounding tomato and potato plants.",
+            "Follow expert guidance on removal and disease control."
+        ]
+    },
+    "Tomato___Leaf_Mold": {
+        "name": "Leaf Mold",
+        "type": "Fungal Disease",
+        "pathogen": "Passalora fulva",
+        "description": "A fungal disease commonly associated with greenhouse tomatoes and environments with high humidity.",
+        "symptoms": [
+            "Pale yellow patches on upper leaf surfaces.",
+            "Olive-green or brown mold beneath leaves.",
+            "Progressive browning and drying of affected leaves."
+        ],
+        "causes": [
+            "High relative humidity.",
+            "Poor greenhouse ventilation.",
+            "Infected crop residue and fungal spores."
+        ],
+        "prevention": [
+            "Improve greenhouse ventilation.",
+            "Maintain adequate plant spacing.",
+            "Use drip irrigation where possible.",
+            "Clean greenhouse equipment between growing seasons."
+        ],
+        "management": [
+            "Reduce excessive humidity.",
+            "Improve airflow around affected plants.",
+            "Carefully remove affected foliage.",
+            "Consult an expert regarding suitable disease controls."
+        ]
+    },
+    "Tomato___Septoria_leaf_spot": {
+        "name": "Septoria Leaf Spot",
+        "type": "Fungal Disease",
+        "pathogen": "Septoria lycopersici",
+        "description": "A fungal disease that produces numerous small leaf spots and can cause significant defoliation.",
+        "symptoms": [
+            "Small circular spots with dark borders.",
+            "Gray or tan centers within leaf spots.",
+            "Tiny black dots inside mature lesions.",
+            "Yellowing and premature leaf loss."
+        ],
+        "causes": [
+            "Infected crop residue.",
+            "Humid conditions and wet foliage.",
+            "Spores spreading through splashing water."
+        ],
+        "prevention": [
+            "Rotate crops regularly.",
+            "Keep foliage dry during irrigation.",
+            "Use mulch to reduce soil splash.",
+            "Maintain adequate airflow."
+        ],
+        "management": [
+            "Remove affected lower leaves where appropriate.",
+            "Clean gardening tools after use.",
+            "Remove infected crop residue.",
+            "Monitor disease progression and seek expert advice."
+        ]
+    },
+    "Tomato___healthy": {
+        "name": "Healthy",
+        "type": "Healthy Classification",
+        "pathogen": "Not applicable",
+        "description": "The model classified the uploaded image as healthy rather than one of its five supported disease categories. This does not rule out other diseases or plant health problems.",
+        "symptoms": [
+            "Typical healthy foliage is generally green.",
+            "No obvious disease-related spots or lesions."
+        ],
+        "causes": [
+            "Not applicable to the healthy classification."
+        ],
+        "prevention": [
+            "Maintain balanced soil nutrition.",
+            "Provide adequate sunlight and appropriate watering.",
+            "Inspect plants regularly for pests and diseases.",
+            "Keep gardening tools clean."
+        ],
+        "management": [
+            "Continue appropriate routine plant care.",
+            "Monitor new growth and foliage.",
+            "Avoid unnecessary pesticide applications.",
+            "Investigate any unusual symptoms."
+        ]
+    }
+}
