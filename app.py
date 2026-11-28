@@ -7,6 +7,11 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from utils.model_loader import load_trained_model
 from utils.predict import predict_image
+from utils.gradcam import (
+    generate_gradcam,
+    create_heatmap,
+    create_overlay
+)
 
 
 # Page configuration
@@ -28,6 +33,107 @@ def get_model():
 
     return load_trained_model(DEVICE)
 
+
+def display_gradcam(image, model, checkpoint, result):
+
+    st.divider()
+
+    st.header("Explainable AI — Grad-CAM")
+
+    st.write(
+        "Visualize the image regions that positively "
+        "influenced the model's prediction."
+    )
+
+    show_gradcam = st.checkbox(
+        "Show Grad-CAM visualization",
+        value=True
+    )
+
+    if not show_gradcam:
+
+        return
+
+    alpha = st.slider(
+        "Heatmap intensity",
+        min_value=0.0,
+        max_value=1.0,
+        value=0.4,
+        step=0.1
+    )
+
+    target_class = checkpoint["class_to_idx"][
+        result["predicted_class"]
+    ]
+
+    try:
+
+        with st.spinner("Generating Grad-CAM heatmap..."):
+
+            cam = generate_gradcam(
+                model,
+                image,
+                DEVICE,
+                target_class
+            )
+
+            heatmap = create_heatmap(cam)
+
+            overlay = create_overlay(
+                image,
+                heatmap,
+                alpha
+            )
+
+    except Exception as error:
+
+        st.warning(
+            "Unable to generate Grad-CAM visualization."
+        )
+
+        st.code(str(error))
+
+        return
+
+    original_col, heatmap_col, overlay_col = st.columns(3)
+
+    with original_col:
+
+        st.image(
+            image,
+            caption="Original Image",
+            use_container_width=True
+        )
+
+    with heatmap_col:
+
+        st.image(
+            heatmap,
+            caption="Grad-CAM Heatmap",
+            use_container_width=True
+        )
+
+    with overlay_col:
+
+        st.image(
+            overlay,
+            caption="Grad-CAM Overlay",
+            use_container_width=True
+        )
+
+    if cam.max() == 0:
+
+        st.warning(
+            "No positive activation regions were identified "
+            "for this prediction."
+        )
+
+    st.info(
+        "Warmer colors represent regions with stronger "
+        "positive influence on the predicted class. "
+        "Grad-CAM does not identify exact disease boundaries "
+        "or guarantee that the prediction is correct."
+    )
 
 # Application header
 st.title("🌿 CropCare")
@@ -121,11 +227,6 @@ def display_disease_information(class_name):
             "assessment because it can spread rapidly."
         )
 
-    st.info(
-        "This guidance is based on the predicted class, "
-        "not a confirmed diagnosis. Consult a qualified "
-        "agricultural expert before applying chemical treatments."
-    )
 
 # Load model
 try:
@@ -293,6 +394,13 @@ if uploaded_file is not None:
         with value_column:
 
             st.write(f"{probability * 100:.2f}%")
+
+    display_gradcam(
+        image,
+        model,
+        checkpoint,
+        result
+    )
 
     display_disease_information(
         result["predicted_class"]
