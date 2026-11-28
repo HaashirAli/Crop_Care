@@ -27,13 +27,10 @@ The initial version focuses on identifying five common tomato leaf diseases and 
 - Plant disease classification
 - Disease information and management guidance
 - Grad-CAM explainability
-- Model performance dashboard
-- Controlled and uncontrolled environment evaluation
 
 ## Datasets
 
 - PlantVillage — Training, validation and internal testing
-- PlantDoc — External real-world evaluation
 
 ## Project Status
 
