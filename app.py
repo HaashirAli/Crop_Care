@@ -181,13 +181,13 @@ def display_disease_information(class_name):
 
         st.write(disease["type"])
 
-    with pathogen_col:
+    # with pathogen_col:
 
-        st.markdown("**Causative Pathogen**")
+    #     st.markdown("**Causative Pathogen**")
 
-        st.write(disease["pathogen"])
+    #     st.write(disease["pathogen"])
 
-    st.divider()
+    # st.divider()
 
     symptoms_tab, causes_tab, prevention_tab, management_tab = st.tabs([
         "Symptoms",
