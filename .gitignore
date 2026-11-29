@@ -6,12 +6,12 @@ __pycache__/
 venv/
 .venv/
 
-# Datasets
-data/
+
 
 # Trained model weights
 models/*.pth
 models/*.pt
+!models/best_model.pth
 
 # Environment variables
 .env
